@@ -9,217 +9,373 @@
   <meta property="og:description" content="Forecasting, pricing models and production machine learning. Selected projects with measured results.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://redwane-stdy.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23142d50'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ERA%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ecd2ec">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ecd2ec'/%3E%3Cpolyline points='10,44 22,30 32,38 44,18 54,26' fill='none' stroke='%2336364c' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/libre-franklin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/abhaya-libre-800.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face { font-family: "Abhaya Libre"; src: url(fonts/abhaya-libre-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Abhaya Libre"; src: url(fonts/abhaya-libre-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+    @font-face { font-family: "Libre Franklin"; src: url(fonts/libre-franklin-var.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
     :root {
-      --bg: #ffffff;
-      --surface: #f5f7fa;
-      --border: #e1e6ee;
-      --text: #142d50;
-      --body: #3b4657;
-      --muted: #6b7686;
-      --accent: #266ebe;
-      --accent-soft: #e8f0fa;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0d1520;
-        --surface: #142030;
-        --border: #23324a;
-        --text: #eef3fa;
-        --body: #c3cddb;
-        --muted: #8796ab;
-        --accent: #6aa8f0;
-        --accent-soft: #17304f;
-      }
+      --ink: #36364c;
+      --ink-soft: #5d5d73;
+      --muted: #767575;
+      --mint: #8fffeb;
+      --cream: #fbf3ea;
+      --mint-bg: #e2f6ee;
+      --lilac-bg: #eee6f7;
+      --peach-bg: #fcebe1;
+      --serif: "Abhaya Libre", Georgia, "Times New Roman", serif;
+      --sans: "Libre Franklin", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      background: var(--bg);
-      color: var(--body);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 17px;
-      line-height: 1.6;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
 
-    header { padding: 88px 0 56px; }
-    h1 {
-      color: var(--text);
-      font-size: clamp(2.1rem, 5vw, 2.9rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-    .role { color: var(--accent); font-size: 1.15rem; font-weight: 600; margin-top: 10px; }
-    .intro { max-width: 640px; margin-top: 22px; overflow-wrap: break-word; }
-    .stack { color: var(--muted); font-size: 0.95rem; margin-top: 18px; }
-    .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 10px 18px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text);
-      font-weight: 600; font-size: 0.97rem;
-      background: var(--surface);
-    }
-    .btn:hover { border-color: var(--accent); text-decoration: none; }
-    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+    /* ---------- Hero landscape ---------- */
+    .hero { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; }
+    .hero svg.land { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .topbar { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 26px clamp(20px, 4vw, 52px); }
+    .wordmark { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--mono); font-weight: 600; font-size: 1.02rem; line-height: 1.12; letter-spacing: -0.01em; }
+    .wordmark svg { width: 34px; height: 34px; flex: none; }
+    .toplinks { display: flex; gap: 22px; font-family: var(--mono); font-size: 0.95rem; }
+    .toplinks a { text-decoration: none; border-bottom: 1.5px solid transparent; }
+    .toplinks a:hover { border-color: var(--ink); }
+    .hero-text { position: absolute; z-index: 2; left: 50%; top: 21%; transform: translateX(-50%); width: min(92vw, 780px); text-align: center; }
+    .hero-text h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(2.7rem, 7vw, 5rem); line-height: 1; letter-spacing: -0.01em; }
+    .hero-text p { margin-top: 16px; font-size: clamp(1.02rem, 2.1vw, 1.25rem); color: var(--ink-soft); }
+    .cue { position: absolute; z-index: 2; left: 50%; bottom: 74px; transform: translateX(-50%); text-align: center; text-decoration: none; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4; }
+    .cue svg { display: block; width: 34px; height: 22px; margin: 8px auto 0; }
+    .hero-bar { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 44px; background: rgba(54, 54, 76, 0.42); }
 
-    section { padding: 34px 0; border-top: 1px solid var(--border); }
-    h2 {
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-    }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 16px; }
+    .drift { animation: drift 70s ease-in-out infinite alternate; }
+    .drift.slow { animation-duration: 95s; }
+    @keyframes drift { from { transform: translateX(-40px); } to { transform: translateX(60px); } }
+    .spark { animation: twinkle 3.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.1); } }
+    .bob { animation: bob 5s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+    @media (prefers-reduced-motion: reduce) { .drift, .spark, .bob { animation: none; } html { scroll-behavior: auto; } }
+
+    /* ---------- Sections ---------- */
+    .wave { display: block; width: 100%; height: 70px; margin-bottom: -1px; }
+    section { padding: 26px 0 80px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+    .label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+    h2 { font-family: var(--serif); font-weight: 800; font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.05; margin-top: 10px; max-width: 760px; }
+    .lede { max-width: 680px; margin-top: 18px; color: var(--ink-soft); font-size: 1.08rem; }
+    .stack { margin-top: 22px; font-family: var(--mono); font-size: 0.9rem; color: var(--ink-soft); }
+
+    .about { background: var(--cream); }
+    .forecast { background: var(--mint-bg); }
+    .markets { background: var(--lilac-bg); }
+    .systems { background: var(--peach-bg); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 22px; margin-top: 36px; }
     .card {
       display: flex; flex-direction: column;
-      padding: 20px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--bg);
-      color: var(--body);
+      padding: 24px 24px 22px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 5px 5px 0 rgba(54, 54, 76, 0.18);
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    a.card:hover { border-color: var(--accent); text-decoration: none; }
-    .card h3 { color: var(--text); font-size: 1.05rem; line-height: 1.3; }
-    .metric {
-      align-self: flex-start;
-      margin: 12px 0 10px;
-      padding: 3px 10px;
-      border-radius: 8px;
-      line-height: 1.4;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.85rem; font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
+    .card:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 rgba(54, 54, 76, 0.2); }
+    .card h3 { font-family: var(--serif); font-weight: 800; font-size: 1.55rem; line-height: 1.1; }
+    .metric { align-self: flex-start; margin: 14px 0 12px; padding: 4px 11px; background: var(--mint); border: 1.5px solid var(--ink); border-radius: 10px; font-size: 0.84rem; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; }
+    .card h3 + p { margin-top: 12px; }
+    .card p { flex: 1; font-size: 0.96rem; color: var(--ink-soft); }
+    .tags { margin-top: 16px; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+    .go { margin-top: 14px; font-size: 0.85rem; font-weight: 600; }
     .nw { white-space: nowrap; }
-    .card p { font-size: 0.95rem; flex: 1; }
-    .card h3 + p { margin-top: 10px; }
-    .tags { color: var(--muted); font-size: 0.82rem; margin-top: 14px; }
 
-    footer { padding: 34px 0 56px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
-    footer .links { margin-top: 0; }
-    .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    /* ---------- Contact landscape ---------- */
+    .contact { position: relative; padding: 90px 0 0; background: linear-gradient(180deg, #f3d6ea 0%, #f6e1e3 45%, #fbe8d6 100%); text-align: center; overflow: hidden; }
+    .contact h2 { margin: 10px auto 0; }
+    .contact .lede { margin: 16px auto 0; }
+    .buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 30px; position: relative; z-index: 1; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; background: #fff; border: 2px solid var(--ink); border-radius: 999px; box-shadow: 4px 4px 0 rgba(54, 54, 76, 0.2); font-weight: 600; text-decoration: none; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 rgba(54, 54, 76, 0.22); }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+    .contact svg.hills { display: block; width: 100%; height: auto; margin-top: 40px; }
+    footer { background: rgba(54, 54, 76, 0.88); color: #f4f0f6; font-size: 0.8rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+    footer a { text-decoration: none; opacity: 0.85; }
+    footer a:hover { opacity: 1; text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .toplinks { gap: 14px; font-size: 0.85rem; }
+      .wordmark { font-size: 0.9rem; }
+      .hero-text { top: 17%; }
+      .cue { bottom: 60px; white-space: nowrap; }
+      /* keep "today" and the start of the forecast in frame on narrow screens */
+      .hero svg.land { left: auto; right: -18%; width: 230%; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
+
+  <header class="hero">
+    <svg class="land" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e7c8ee"/>
+          <stop offset="0.45" stop-color="#f2d9ea"/>
+          <stop offset="0.75" stop-color="#fbe6dc"/>
+          <stop offset="1" stop-color="#fdf0d8"/>
+        </linearGradient>
+        <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#bdeef0"/>
+          <stop offset="1" stop-color="#7fd6e3"/>
+        </linearGradient>
+        <path id="star" d="M0,-9 C1,-2 2,-1 9,0 C2,1 1,2 0,9 C-1,2 -2,1 -9,0 C-2,-1 -1,-2 0,-9 Z"/>
+      </defs>
+
+      <rect width="1440" height="900" fill="url(#sky)"/>
+
+      <!-- sun -->
+      <circle cx="1150" cy="215" r="64" fill="#fff4c6" stroke="#c9a07f" stroke-width="3"/>
+      <circle cx="1150" cy="215" r="88" fill="none" stroke="#f3d7a8" stroke-width="2" stroke-dasharray="3 10"/>
+
+      <!-- clouds -->
+      <g class="drift" fill="#f8e6dc" stroke="#b9878f" stroke-width="3" stroke-linejoin="round">
+        <path d="M150,190 c-10,-40 40,-62 70,-40 c14,-36 78,-40 96,-4 c30,-14 70,4 64,36 c30,6 30,44 -6,48 l-210,0 c-36,-4 -44,-36 -14,-40 z"/>
+        <path d="M200,226 c40,-4 90,6 120,0" fill="none" stroke-width="2.5"/>
+      </g>
+      <g class="drift slow" fill="#f6dbe2" stroke="#b9878f" stroke-width="3" stroke-linejoin="round">
+        <path d="M760,120 c-6,-30 34,-48 58,-30 c14,-30 70,-30 82,2 c26,-8 54,10 46,34 c22,8 18,36 -10,38 l-160,0 c-30,-2 -36,-30 -16,-44 z"/>
+        <path d="M1240,380 c-4,-24 28,-38 48,-24 c12,-26 58,-24 66,2 c22,-6 44,8 38,28 c18,6 14,30 -8,30 l-132,0 c-24,-2 -28,-26 -12,-36 z"/>
+      </g>
+
+      <!-- sparkles -->
+      <g fill="#ffffff" stroke="#b98aa9" stroke-width="1.4">
+        <g transform="translate(320 330) scale(2)"><use href="#star" class="spark" style="animation-delay:-0.4s"/></g>
+        <g transform="translate(520 90) scale(1.5)"><use href="#star" class="spark" style="animation-delay:-1.6s"/></g>
+        <g transform="translate(1030 372) scale(1.8)"><use href="#star" class="spark" style="animation-delay:-2.4s"/></g>
+        <g transform="translate(1340 150) scale(1.7)"><use href="#star" class="spark" style="animation-delay:-0.9s"/></g>
+        <g transform="translate(90 420) scale(1.4)"><use href="#star" class="spark" style="animation-delay:-3s"/></g>
+        <g transform="translate(640 360) scale(1.2)"><use href="#star" class="spark" style="animation-delay:-2s"/></g>
+        <g transform="translate(160 300) scale(1.1)"><use href="#star" class="spark" style="animation-delay:-1.2s"/></g>
+      </g>
+      <g fill="#ffffff" opacity="0.8">
+        <circle cx="410" cy="250" r="2"/><circle cx="880" cy="230" r="2.4"/><circle cx="1030" cy="90" r="1.8"/>
+        <circle cx="240" cy="80" r="2"/><circle cx="1400" cy="300" r="2"/><circle cx="620" cy="200" r="1.6"/>
+        <circle cx="1290" cy="40" r="2"/><circle cx="60" cy="230" r="1.6"/>
+      </g>
+
+      <!-- far ridge: a time series. Solid = history, dashed = forecast with its band -->
+      <path d="M1008,504.7 L1024,499.0 L1040,488.3 L1056,474.3 L1072,459.4 L1088,445.8 L1104,435.3 L1120,428.9 L1136,426.4 L1152,426.8 L1168,428.5 L1184,429.7 L1200,429.4 L1216,426.9 L1232,422.7 L1248,418.1 L1264,414.7 L1280,414.0 L1296,417.3 L1312,424.5 L1328,434.8 L1344,446.5 L1360,457.4 L1376,465.2 L1392,468.4 L1408,466.3 L1424,459.2 L1440,448.6 L1456,436.4 L1456,546.9 L1440,555.7 L1424,562.8 L1408,566.3 L1392,564.9 L1376,558.2 L1360,546.8 L1344,532.4 L1328,517.2 L1312,503.4 L1296,492.6 L1280,485.9 L1264,483.0 L1248,482.9 L1232,484.0 L1216,484.7 L1200,483.6 L1184,480.5 L1168,475.7 L1152,470.5 L1136,466.5 L1120,465.5 L1104,468.4 L1088,475.4 L1072,485.5 L1056,496.9 L1040,507.4 L1024,514.5 L1008,516.7 Z" fill="#ffffff" fill-opacity="0.45" stroke="#9f93c6" stroke-width="1.5" stroke-dasharray="2 6"/>
+      <path d="M-16,524.1 L0,541.5 L16,551.5 L32,558.2 L48,556.0 L64,555.0 L80,558.9 L96,552.4 L112,548.4 L128,537.7 L144,530.2 L160,523.8 L176,506.4 L192,512.3 L208,514.5 L224,514.8 L240,496.0 L256,476.8 L272,464.4 L288,455.5 L304,454.1 L320,452.5 L336,459.6 L352,462.1 L368,476.7 L384,494.0 L400,503.2 L416,529.4 L432,540.9 L448,552.4 L464,544.8 L480,534.6 L496,527.2 L512,522.5 L528,525.0 L544,525.8 L560,522.8 L576,517.2 L592,515.0 L608,523.5 L624,511.1 L640,503.8 L656,494.3 L672,468.5 L688,457.1 L704,457.9 L720,436.4 L736,435.8 L752,441.8 L768,445.7 L784,461.9 L800,472.2 L816,469.8 L832,483.4 L848,491.6 L864,498.9 L880,508.5 L896,509.6 L912,511.3 L928,505.3 L944,517.6 L960,520.3 L976,523.4 L992,517.6 L1008,510.7 L1024,506.8 L1040,497.8 L1056,485.6 L1072,472.4 L1088,460.6 L1104,451.9 L1120,447.2 L1136,446.5 L1152,448.6 L1168,452.1 L1184,455.1 L1200,456.5 L1216,455.8 L1232,453.4 L1248,450.5 L1264,448.8 L1280,450.0 L1296,454.9 L1312,463.9 L1328,476.0 L1344,489.5 L1360,502.1 L1376,511.7 L1392,516.7 L1408,516.3 L1424,511.0 L1440,502.1 L1456,491.7 L1472,900 L-16,900 Z" fill="#bdb6ec" stroke="none"/>
+      <path d="M-16,524.1 L0,541.5 L16,551.5 L32,558.2 L48,556.0 L64,555.0 L80,558.9 L96,552.4 L112,548.4 L128,537.7 L144,530.2 L160,523.8 L176,506.4 L192,512.3 L208,514.5 L224,514.8 L240,496.0 L256,476.8 L272,464.4 L288,455.5 L304,454.1 L320,452.5 L336,459.6 L352,462.1 L368,476.7 L384,494.0 L400,503.2 L416,529.4 L432,540.9 L448,552.4 L464,544.8 L480,534.6 L496,527.2 L512,522.5 L528,525.0 L544,525.8 L560,522.8 L576,517.2 L592,515.0 L608,523.5 L624,511.1 L640,503.8 L656,494.3 L672,468.5 L688,457.1 L704,457.9 L720,436.4 L736,435.8 L752,441.8 L768,445.7 L784,461.9 L800,472.2 L816,469.8 L832,483.4 L848,491.6 L864,498.9 L880,508.5 L896,509.6 L912,511.3 L928,505.3 L944,517.6 L960,520.3 L976,523.4 L992,517.6 L1008,510.7" fill="none" stroke="#7f73ad" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M1008,510.7 L1024,506.8 L1040,497.8 L1056,485.6 L1072,472.4 L1088,460.6 L1104,451.9 L1120,447.2 L1136,446.5 L1152,448.6 L1168,452.1 L1184,455.1 L1200,456.5 L1216,455.8 L1232,453.4 L1248,450.5 L1264,448.8 L1280,450.0 L1296,454.9 L1312,463.9 L1328,476.0 L1344,489.5 L1360,502.1 L1376,511.7 L1392,516.7 L1408,516.3 L1424,511.0 L1440,502.1 L1456,491.7" fill="none" stroke="#7f73ad" stroke-width="3" stroke-dasharray="9 9" stroke-linecap="round"/>
+      <g class="bob">
+        <line x1="1008" y1="440.7" x2="1008" y2="510.7" stroke="#7f73ad" stroke-width="2" stroke-dasharray="3 5"/>
+        <circle cx="1008" cy="510.7" r="7" fill="#8fffeb" stroke="#36364c" stroke-width="2.5"/>
+      </g>
+
+      <!-- ground base -->
+      <rect x="-20" y="652" width="1480" height="270" fill="#d4e6a5"/>
+
+      <!-- lake -->
+      <path d="M380,600 C520,580 760,578 980,596 C1080,604 1120,616 1060,626 C860,646 560,646 400,628 C340,620 330,606 380,600 Z" fill="url(#lake)" stroke="#6aa9b5" stroke-width="2.5"/>
+
+      <!-- middle hills -->
+      <path d="M-20,640 C120,560 260,560 380,612 C470,650 560,646 640,630 C700,620 720,640 700,660 L-20,700 Z" fill="#9fe6cf" stroke="#5f9c8c" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M700,708 C760,666 840,614 960,602 C1100,592 1180,624 1260,610 C1330,598 1390,580 1460,588 L1460,730 L700,730 Z" fill="#7ad7c3" stroke="#4f8f83" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M1180,640 c20,-8 40,-6 54,4 M1300,612 c16,-6 30,-4 42,4" fill="none" stroke="#4f8f83" stroke-width="2"/>
+
+      <!-- trees -->
+      <g stroke="#4f7a62" stroke-width="2.5">
+        <line x1="210" y1="628" x2="210" y2="600"/><circle cx="210" cy="590" r="16" fill="#5fc4a3"/>
+        <line x1="250" y1="632" x2="250" y2="610"/><circle cx="250" cy="602" r="12" fill="#7dd3b1"/>
+        <line x1="1250" y1="640" x2="1250" y2="612"/><circle cx="1250" cy="602" r="15" fill="#5fc4a3"/>
+        <line x1="1290" y1="636" x2="1290" y2="618"/><circle cx="1290" cy="610" r="11" fill="#7dd3b1"/>
+      </g>
+
+      <!-- front fields -->
+      <path d="M-20,690 C160,660 360,672 560,700 C640,712 660,740 600,780 C520,830 520,880 560,920 L-20,920 Z" fill="#dde7a6" stroke="#9a8a63" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M1460,680 C1300,670 1100,682 900,706 C820,716 820,744 880,780 C960,828 960,880 920,920 L1460,920 Z" fill="#cbe9a4" stroke="#9a8a63" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M60,760 c40,-6 80,-4 110,4 M230,810 c30,-6 60,-4 90,4 M1180,770 c40,-6 80,-4 110,4 M1060,830 c30,-6 60,-4 90,4" fill="none" stroke="#9a8a63" stroke-width="2"/>
+
+      <!-- winding path -->
+      <path d="M712,640 C700,664 668,676 652,700 C632,730 676,752 660,786 C642,824 572,850 548,920 L908,920 C880,858 800,824 790,786 C780,748 742,728 748,700 C752,676 734,660 728,640 Z" fill="#f6b4a3" stroke="#c07b70" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M690,722 l14,-6 M716,770 l18,-7 M640,840 l26,-10 M770,860 l28,-10 M690,896 l30,-12" stroke="#c07b70" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+
+    <nav class="topbar" aria-label="Main">
+      <a class="wordmark" href="#top" aria-label="Redwane Ait Brahim, home">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1.5" y="1.5" width="31" height="31" rx="9" fill="#8fffeb" stroke="#36364c" stroke-width="2.5"/><polyline points="7,23 13,15 18,19 26,9" fill="none" stroke="#36364c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>redwane<br>ait brahim</span>
+      </a>
+      <div class="toplinks">
+        <a href="https://github.com/Redwane-stdy" rel="me">github</a>
+        <a href="https://www.linkedin.com/in/redwane-aitbrahim/" rel="me">linkedin</a>
+      </div>
+    </nav>
+
+    <div class="hero-text" id="top">
       <h1>Redwane Ait Brahim</h1>
-      <p class="role">Data Scientist · forecasting, pricing and production ML</p>
-      <p class="intro">
-        I build models that turn noisy data into a forecast or a price, and I test them against reality before
-        trusting them: out-of-sample backtests, naive baselines, placebo datasets, and honest reporting of where a
-        model fails. Engineer from Télécom SudParis (Institut Polytechnique de Paris), after two years of intensive
-        mathematics.
-      </p>
-      <p class="stack">Python · C++ · Go · C# · Scala · SQL · Spark · Kafka</p>
-      <div class="links">
-        <a class="btn" href="https://github.com/Redwane-stdy" rel="me">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          GitHub
-        </a>
-        <a class="btn" href="https://www.linkedin.com/in/redwane-aitbrahim/" rel="me">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15Zm4.94 12.24V6.17H2.54v7.22h2.4Zm-1.2-8.2c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .69.52 1.25 1.33 1.25h.01Zm4.91 8.2V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.63v3.87h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.03h-.02l.02-.03V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4Z"/></svg>
-          LinkedIn
-        </a>
-      </div>
-    </header>
+      <p>Data Scientist · forecasting, pricing and production ML</p>
+    </div>
 
-    <section aria-labelledby="forecasting">
-      <h2 id="forecasting">Forecasting &amp; pricing</h2>
-      <div class="grid">
-        <a class="card" href="https://github.com/Redwane-stdy/sales-pace-forecasting">
-          <h3>Sales-pace forecasting</h3>
-          <span class="metric">Monthly error <span class="nw">15–17%</span> vs <span class="nw">40–43%</span> naive</span>
-          <p>Bottom-up funnel forecast with seasonality and time lags. Backtested 12 months out of sample on two
-            independent datasets, against a naive baseline and a placebo dataset.</p>
-          <span class="tags">Python · backtesting · seasonality</span>
-        </a>
-        <a class="card" href="https://github.com/Redwane-stdy/property-price-estimator">
-          <h3>Property price estimator</h3>
-          <span class="metric">R² 0.83 on held-out data</span>
-          <p>End-to-end pricing pipeline: five models cross-validated, tuned XGBoost, SHAP explainability, served
-            through an API and a dashboard.</p>
-          <span class="tags">Python · XGBoost · SHAP · FastAPI</span>
-        </a>
-        <a class="card" href="https://github.com/Redwane-stdy/Road-Accident-Prediction">
-          <h3>Road accident severity</h3>
-          <span class="metric">~62,000 accidents</span>
-          <p>Distributed ML pipeline on the French national accident dataset, with an honest analysis of class
-            imbalance behind the headline accuracy.</p>
-          <span class="tags">Scala · Spark MLlib</span>
-        </a>
+    <a class="cue" href="#about">Scroll down or click here<br>to begin
+      <svg viewBox="0 0 34 22" aria-hidden="true"><path d="M3,3 L17,17 L31,3" fill="none" stroke="#36364c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10,4 L17,11 L24,4" fill="none" stroke="#36364c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/></svg>
+    </a>
+    <div class="hero-bar" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section class="about" id="about">
+      <div class="wrap">
+        <p class="label">About</p>
+        <h2>Turning noisy data into forecasts and prices.</h2>
+        <p class="lede">
+          I build models that turn noisy data into a forecast or a price, and I test them against reality before
+          trusting them: out-of-sample backtests, naive baselines, placebo datasets, and honest reporting of where a
+          model fails. I also run machine-learning pipelines in production. Engineer from Télécom SudParis (Institut
+          Polytechnique de Paris), after two years of intensive mathematics.
+        </p>
+        <p class="stack">Python · C++ · Go · C# · Scala · SQL · Spark · Kafka</p>
       </div>
     </section>
 
-    <section aria-labelledby="markets">
-      <h2 id="markets">Markets &amp; numerical computing</h2>
-      <div class="grid">
-        <a class="card" href="https://github.com/Redwane-stdy/limit-order-book">
-          <h3>Limit order book</h3>
-          <span class="metric">7 tests · ASan + UBSan in CI</span>
-          <p>Matching engine with price-time priority, limit and market orders, O(log L) inserts and O(1) best
-            bid/ask.</p>
-          <span class="tags">C++20 · CMake · GitHub Actions</span>
-        </a>
-        <a class="card" href="https://github.com/Redwane-stdy/la-chouette">
-          <h3>La Chouette</h3>
-          <span class="metric">15 unknowns · 25 equations</span>
-          <p>Solves a linear system from noisy, out-of-order event streams with incremental Gaussian elimination
-            and a condition-number check.</p>
-          <span class="tags">Go · C# · Kafka · PostgreSQL</span>
-        </a>
-        <a class="card" href="https://github.com/Redwane-stdy/MawaqitduGazole">
-          <h3>Live fuel prices</h3>
-          <span class="metric">~11,000 stations · 10-min refresh</span>
-          <p>Ingests French open data on retail fuel prices and finds the cheapest station within a radius, pushed
-            live to users.</p>
-          <span class="tags">Go · ASP.NET Core · PostGIS</span>
-        </a>
-      </div>
-    </section>
-
-    <section aria-labelledby="systems">
-      <h2 id="systems">Systems</h2>
-      <div class="grid">
-        <a class="card" href="https://github.com/Redwane-stdy/brokerflow">
-          <h3>brokerflow</h3>
-          <p>One async producer/consumer API for Kafka and RabbitMQ, with a latency and throughput benchmark.</p>
-          <span class="tags">Python · asyncio · Kafka · RabbitMQ</span>
-        </a>
-        <a class="card" href="https://github.com/Redwane-stdy/ClipFarmer">
-          <h3>ClipFarmer</h3>
-          <p>Video pipeline with scene detection, beat and drop detection, ball-tracking crop and parallel FFmpeg
-            workers.</p>
-          <span class="tags">Go · Python · OpenCV · librosa</span>
-        </a>
-        <a class="card" href="https://github.com/Redwane-stdy/CoqConwayKleeneAlgebra">
-          <h3>Kleene algebra in Coq</h3>
-          <p>Machine-checked proofs of the Conway semiring and Kleene algebra hierarchy, co-authored.</p>
-          <span class="tags">Coq · formal proofs</span>
-        </a>
-      </div>
-    </section>
-
-    <footer>
-      <div class="foot-row">
-        <span>© 2026 Redwane Ait Brahim</span>
-        <div class="links">
-          <a href="https://github.com/Redwane-stdy">GitHub</a>
-          <a href="https://www.linkedin.com/in/redwane-aitbrahim/">LinkedIn</a>
+    <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--cream)"><path d="M0,40 C240,0 420,70 720,36 C1000,4 1200,60 1440,24 L1440,70 L0,70 Z" fill="#e2f6ee"/><path d="M0,40 C240,0 420,70 720,36 C1000,4 1200,60 1440,24" fill="none" stroke="#5f9c8c" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+    <section class="forecast" aria-labelledby="h-forecast">
+      <div class="wrap">
+        <p class="label">Chapter 1</p>
+        <h2 id="h-forecast">Forecasting &amp; pricing</h2>
+        <div class="grid">
+          <a class="card" href="https://github.com/Redwane-stdy/sales-pace-forecasting">
+            <h3>Sales-pace forecasting</h3>
+            <span class="metric">Monthly error <span class="nw">15–17%</span> vs <span class="nw">40–43%</span> naive</span>
+            <p>Bottom-up funnel forecast with seasonality and time lags. Backtested 12 months out of sample on two
+              independent datasets, against a naive baseline and a placebo dataset.</p>
+            <span class="tags">python · backtesting · seasonality</span>
+            <span class="go">View on GitHub →</span>
+          </a>
+          <a class="card" href="https://github.com/Redwane-stdy/property-price-estimator">
+            <h3>Property price estimator</h3>
+            <span class="metric">R² 0.83 on held-out data</span>
+            <p>End-to-end pricing pipeline: five models cross-validated, tuned XGBoost, SHAP explainability, served
+              through an API and a dashboard.</p>
+            <span class="tags">python · xgboost · shap · fastapi</span>
+            <span class="go">View on GitHub →</span>
+          </a>
+          <a class="card" href="https://github.com/Redwane-stdy/Road-Accident-Prediction">
+            <h3>Road accident severity</h3>
+            <span class="metric">~62,000 accidents</span>
+            <p>Distributed ML pipeline on the French national accident dataset, with an honest analysis of class
+              imbalance behind the headline accuracy.</p>
+            <span class="tags">scala · spark mllib</span>
+            <span class="go">View on GitHub →</span>
+          </a>
         </div>
       </div>
-    </footer>
-  </div>
+    </section>
+
+    <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--mint-bg)"><path d="M0,30 C300,70 520,0 820,34 C1080,62 1260,10 1440,36 L1440,70 L0,70 Z" fill="#eee6f7"/><path d="M0,30 C300,70 520,0 820,34 C1080,62 1260,10 1440,36" fill="none" stroke="#7f73ad" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+    <section class="markets" aria-labelledby="h-markets">
+      <div class="wrap">
+        <p class="label">Chapter 2</p>
+        <h2 id="h-markets">Markets &amp; numerical computing</h2>
+        <div class="grid">
+          <a class="card" href="https://github.com/Redwane-stdy/limit-order-book">
+            <h3>Limit order book</h3>
+            <span class="metric">7 tests · ASan + UBSan in CI</span>
+            <p>Matching engine with price-time priority, limit and market orders, O(log L) inserts and O(1) best
+              bid/ask.</p>
+            <span class="tags">c++20 · cmake · github actions</span>
+            <span class="go">View on GitHub →</span>
+          </a>
+          <a class="card" href="https://github.com/Redwane-stdy/la-chouette">
+            <h3>La Chouette</h3>
+            <span class="metric">15 unknowns · 25 equations</span>
+            <p>Solves a linear system from noisy, out-of-order event streams with incremental Gaussian elimination
+              and a condition-number check.</p>
+            <span class="tags">go · c# · kafka · postgresql</span>
+            <span class="go">View on GitHub →</span>
+          </a>
+          <a class="card" href="https://github.com/Redwane-stdy/MawaqitduGazole">
+            <h3>Live fuel prices</h3>
+            <span class="metric">~11,000 stations · 10-min refresh</span>
+            <p>Ingests French open data on retail fuel prices and finds the cheapest station within a radius, pushed
+              live to users.</p>
+            <span class="tags">go · asp.net core · postgis</span>
+            <span class="go">View on GitHub →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--lilac-bg)"><path d="M0,44 C260,8 520,60 760,30 C1020,0 1240,58 1440,30 L1440,70 L0,70 Z" fill="#fcebe1"/><path d="M0,44 C260,8 520,60 760,30 C1020,0 1240,58 1440,30" fill="none" stroke="#c07b70" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+    <section class="systems" aria-labelledby="h-systems">
+      <div class="wrap">
+        <p class="label">Chapter 3</p>
+        <h2 id="h-systems">Systems</h2>
+        <div class="grid">
+          <a class="card" href="https://github.com/Redwane-stdy/brokerflow">
+            <h3>brokerflow</h3>
+            <p>One async producer/consumer API for Kafka and RabbitMQ, with a latency and throughput benchmark.</p>
+            <span class="tags">python · asyncio · kafka · rabbitmq</span>
+            <span class="go">View on GitHub →</span>
+          </a>
+          <a class="card" href="https://github.com/Redwane-stdy/ClipFarmer">
+            <h3>ClipFarmer</h3>
+            <p>Video pipeline with scene detection, beat and drop detection, ball-tracking crop and parallel FFmpeg
+              workers.</p>
+            <span class="tags">go · python · opencv · librosa</span>
+            <span class="go">View on GitHub →</span>
+          </a>
+          <a class="card" href="https://github.com/Redwane-stdy/CoqConwayKleeneAlgebra">
+            <h3>Kleene algebra in Coq</h3>
+            <p>Machine-checked proofs of the Conway semiring and Kleene algebra hierarchy, co-authored.</p>
+            <span class="tags">coq · formal proofs</span>
+            <span class="go">View on GitHub →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" aria-labelledby="h-contact">
+      <div class="wrap">
+        <p class="label">Contact</p>
+        <h2 id="h-contact">Let's talk.</h2>
+        <p class="lede">The best way to reach me is through GitHub or LinkedIn.</p>
+        <div class="buttons">
+          <a class="btn" href="https://github.com/Redwane-stdy" rel="me">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/redwane-aitbrahim/" rel="me">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15Zm4.94 12.24V6.17H2.54v7.22h2.4Zm-1.2-8.2c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .69.52 1.25 1.33 1.25h.01Zm4.91 8.2V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.63v3.87h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.03h-.02l.02-.03V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4Z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+      <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g fill="#ffffff" stroke="#c69bb5" stroke-width="1.2">
+          <g transform="translate(250 40) scale(0.8)"><use href="#star" class="spark" style="animation-delay:-1s"/></g>
+          <g transform="translate(1180 30) scale(0.9)"><use href="#star" class="spark" style="animation-delay:-2.2s"/></g>
+        </g>
+        <path d="M-20,120 C160,70 320,80 480,112 C640,144 760,90 920,84 C1100,78 1260,130 1460,96 L1460,240 L-20,240 Z" fill="#bdb6ec" stroke="#7f73ad" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M-20,170 C200,130 420,150 620,176 C820,200 1040,140 1240,150 C1340,156 1400,170 1460,164 L1460,240 L-20,240 Z" fill="#9fe6cf" stroke="#5f9c8c" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M600,240 C640,214 700,200 720,190 C740,182 790,184 800,196 C820,214 860,226 880,240 Z" fill="#f6b4a3" stroke="#c07b70" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Redwane Ait Brahim</span>
+      <span><a href="https://github.com/Redwane-stdy">GitHub</a> : <a href="https://www.linkedin.com/in/redwane-aitbrahim/">LinkedIn</a> : <a href="https://github.com/Redwane-stdy/Redwane-stdy.github.io">Source</a></span>
+    </div>
+  </footer>
 </body>
 </html>
