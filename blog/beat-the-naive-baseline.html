@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat the naive baseline first · Redwane Ait Brahim</title>
+</head>
+<body>
+
+<p><a href="./">← Blog</a></p>
+
+<h1>Beat the naive baseline first</h1>
+<p><i>2026-12-12</i></p>
+
+<p>Before I trust a model, I ask one question: does it beat the simplest thing anyone could have done? A forecast
+with a 16% monthly error sounds average on its own. Next to the 40% error of the method it replaces, it is a real
+improvement.</p>
+
+<p>So I start every forecasting or pricing project the same way: I build the dumbest reasonable baseline, measure
+it, and only then build the real model.</p>
+
+<h2>The checks I run</h2>
+<ul>
+  <li><b>Out-of-sample backtest:</b> train on the past, predict months the model has never seen.</li>
+  <li><b>Naive baseline:</b> compare against the method people already use, not against nothing.</li>
+  <li><b>Placebo dataset:</b> run the model on data with no pattern in it. It should find nothing.</li>
+  <li><b>Honest failure report:</b> say where the model is wrong, not only the headline number.</li>
+</ul>
+
+<h2>An example</h2>
+<p>In my road accident project, the model reached 77% accuracy. That looks good until you notice that only 28% of
+the accidents were severe, so a model that always answers "not severe" already gets 72%. The useful number was the
+recall on severe accidents, and it was low. I reported that instead of hiding it.</p>
+
+<p>A model that cannot beat the baseline is not a model yet. It is a more expensive baseline.</p>
+
+</body>
+</html>
